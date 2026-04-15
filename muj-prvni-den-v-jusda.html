@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Můj první den v JUSDA</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1E2761;
+    --off-white: #F2F2F2;
+    --orange: #E85D3A;
+    --teal: #0A9396;
+    --gold: #E9C46A;
+    --text-dark: #1E2761;
+    --text-light: #4A5068;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--off-white);
+    color: var(--text-dark);
+    line-height: 1.6;
+  }
+
+  /* Print styles */
+  @media print {
+    body { background: white; }
+    .page { box-shadow: none !important; margin: 0 !important; max-width: 100% !important; }
+    .no-print { display: none !important; }
+    .checklist-item input[type="checkbox"] { -webkit-appearance: checkbox; appearance: checkbox; }
+    @page { margin: 10mm; size: A4 portrait; }
+  }
+
+  /* Download button */
+  .no-print {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn-download {
+    background: var(--orange);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(232, 93, 58, 0.3);
+    transition: all 0.2s;
+  }
+
+  .btn-download:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(232, 93, 58, 0.4);
+  }
+
+  /* Page container */
+  .page {
+    max-width: 794px; /* A4 width */
+    margin: 30px auto;
+    background: var(--white);
+    box-shadow: 0 4px 24px rgba(30, 39, 97, 0.08);
+    overflow: hidden;
+  }
+
+  /* Header */
+  .header {
+    background: var(--navy);
+    color: white;
+    padding: 48px 48px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--orange) 33%, var(--teal) 33%, var(--teal) 66%, var(--gold) 66%);
+  }
+
+  .header-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .header h1 {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .header p {
+    font-size: 16px;
+    font-weight: 400;
+    opacity: 0.8;
+  }
+
+  /* Decorative circles */
+  .header .deco-circle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.06;
+    background: white;
+  }
+  .header .deco-circle.c1 { width: 200px; height: 200px; top: -60px; right: -40px; }
+  .header .deco-circle.c2 { width: 120px; height: 120px; top: 80px; right: 60px; }
+
+  /* Content area */
+  .content {
+    padding: 40px 48px 32px;
+  }
+
+  /* Block */
+  .block {
+    margin-bottom: 32px;
+    border-radius: 12px;
+    border: 1px solid #E8EAF0;
+    overflow: hidden;
+  }
+
+  .block-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 24px;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: white;
+  }
+
+  .block:nth-child(1) .block-header { background: var(--orange); }
+  .block:nth-child(2) .block-header { background: var(--teal); }
+  .block:nth-child(3) .block-header { background: var(--gold); color: var(--navy); }
+  .block:nth-child(4) .block-header { background: var(--navy); }
+
+  .block-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.2);
+    border-radius: 8px;
+  }
+
+  .block:nth-child(3) .block-icon { background: rgba(30,39,97,0.12); }
+
+  .block-icon svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .block-body {
+    padding: 20px 24px;
+    background: white;
+  }
+
+  /* Checklist */
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #F0F1F5;
+  }
+
+  .checklist-item:last-child { border-bottom: none; }
+
+  .checklist-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    accent-color: var(--teal);
+    cursor: pointer;
+  }
+
+  .checklist-text {
+    font-size: 13px;
+    color: var(--text-dark);
+    line-height: 1.55;
+  }
+
+  .checklist-text strong {
+    font-weight: 600;
+  }
+
+  .checklist-text .tip {
+    display: inline-block;
+    background: #FFF8E7;
+    color: #8B6914;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 4px;
+  }
+
+  .checklist-text .system-name {
+    font-weight: 700;
+    color: var(--teal);
+  }
+
+  .checklist-text .url {
+    color: var(--teal);
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .checklist-text .arrow {
+    color: var(--orange);
+    font-weight: 700;
+  }
+
+  /* Numbers grid */
+  .numbers-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .number-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--off-white);
+    border-radius: 8px;
+  }
+
+  .number-value {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .number-label {
+    font-size: 11px;
+    color: var(--text-light);
+    line-height: 1.4;
+  }
+
+  .number-label small {
+    display: block;
+    font-size: 10px;
+    color: #8B90A0;
+    margin-top: 2px;
+  }
+
+  /* Footer */
+  .footer {
+    background: var(--navy);
+    color: white;
+    padding: 28px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .footer-text {
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0.9;
+  }
+
+  .footer-logo {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    opacity: 0.7;
+  }
+
+  .footer-divider {
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--orange) 33%, var(--teal) 33%, var(--teal) 66%, var(--gold) 66%);
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .content { padding: 24px 20px; }
+    .header { padding: 32px 20px 28px; }
+    .header h1 { font-size: 24px; }
+    .footer { padding: 20px; flex-direction: column; text-align: center; }
+    .numbers-grid { grid-template-columns: 1fr; }
+    .block-body { padding: 16px; }
+    .no-print { top: 10px; right: 10px; }
+    .btn-download { padding: 10px 16px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Download button -->
+<div class="no-print">
+  <button class="btn-download" onclick="window.print()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    Stáhnout PDF
+  </button>
+</div>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="deco-circle c1"></div>
+    <div class="deco-circle c2"></div>
+    <div class="header-badge">Onboarding checklist</div>
+    <h1>Můj první den v JUSDA</h1>
+    <p>Vše, co potřebuješ vědět, na jednom místě</p>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- BLOCK 1 -->
+    <div class="block">
+      <div class="block-header">
+        <div class="block-icon">
+          <svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        </div>
+        Hned po příchodu
+      </div>
+      <div class="block-body">
+        <label class="checklist-item">
+          <input type="checkbox">
+          <div class="checklist-text">
+            <strong>Zařiď si ID kartu</strong> na docházkovém terminálu (s personalistkou)
+          </div>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox">
+          <div class="checklist-text">
+            <strong>ID kartou se eviduje</strong> začátek a konec pracovní doby
+          </div>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox">
+          <div class="checklist-text">
+            <strong>Parkování:</strong> kdekoliv kolem budov
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- BLOCK 2 -->
+    <div class="block">
+      <div class="block-header">
+        <div class="block-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        Tři systémy, které budeš používat
+      </div>
+      <div class="block-body">
+        <label class="checklist-item">
+          <input type="checkbox">
+          <div class="checklist-text">
+            <span class="system-name">Intranet</span> <span class="url">(intranet.jusdaeurope.com)</span> — firemní novinky, benefity, návody. Otevře se automaticky v prohlížeči. <span class="tip">Tip: mrkni tam ráno u kafe</span>
+          </div>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox">
+          <div class="checklist-text">
+            <span class="system-name">MyDA</span> — tvůj profil, osobní data, pozice, mzda. Taky LMS = vstupní e-learningy (balíček na splnění).
+          </div>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox">
+          <div class="checklist-text">
+            <span class="system-name">BaseCat</span> — docházka, dovolená, výplatní pásky, daňové přiznání.
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- BLOCK 3 -->
+    <div class="block">
+      <div class="block-header">
+        <div class="block-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        Důležitá čísla
+      </div>
+      <div class="block-body">
+        <div class="numbers-grid">
+          <div class="number-card">
+            <div class="number-value">25</div>
+            <div class="number-label">dní dovolené za rok<small>žádost přes BaseCat</small></div>
+          </div>
+          <div class="number-card">
+            <div class="number-value">115 Kč</div>
+            <div class="number-label">příspěvek na stravování/den<small>na Pluxee kartu</small></div>
+          </div>
+          <div class="number-card">
+            <div class="number-value">10 000 Kč</div>
+            <div class="number-label">bonus za doporučení kolegy</div>
+          </div>
+          <div class="number-card">
+            <div class="number-value" style="font-size:16px;">HR admin</div>
+            <div class="number-label">zapomenuté heslo?<small>obrať se na HR admin tým</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOCK 4 -->
+    <div class="block">
+      <div class="block-header">
+        <div class="block-icon">
+          <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        Když se něco děje
+      </div>
+      <div class="block-body">
+        <label class="checklist-item">
+          <input type="checkbox">
+          <div class="checklist-text">
+            <strong>Nemůžeš přijít?</strong> <span class="arrow">→</span> Informuj nadřízeného co nejdřív
+          </div>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox">
+          <div class="checklist-text">
+            <strong>Pracovní úraz?</strong> <span class="arrow">→</span> Vždy nahlásit + Kniha úrazů
+          </div>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox">
+          <div class="checklist-text">
+            <strong>Něco se nelíbí?</strong> <span class="arrow">→</span> Mluv s nadřízeným nebo s HR
+          </div>
+        </label>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+
+  <!-- FOOTER -->
+  <div class="footer-divider"></div>
+  <div class="footer">
+    <div class="footer-text">HR oddělení je tu pro tebe. Napiš, zastav se, zavolej.</div>
+    <div class="footer-logo">JUSDA</div>
+  </div>
+
+</div><!-- /page -->
+
+</body>
+</html>
